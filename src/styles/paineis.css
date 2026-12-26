@@ -1,0 +1,29 @@
+/* Painel que sobe: a seção com data-painel entra como um cartão de cantos redondos, com a página aparecendo dos
+   lados, e se abre até a largura inteira enquanto sobe (--abre de 0 a 1, posto pelo paineis.js, preso à rolagem).
+   A seção de baixo fica presa e escurece (--cobre). */
+.js [data-painel] {
+  --abre: 0;
+  position: relative;
+  z-index: 3;
+  clip-path: inset(0 calc((1 - var(--abre)) * var(--borda)) 0 calc((1 - var(--abre)) * var(--borda)) round calc((1 - var(--abre)) * 26px) calc((1 - var(--abre)) * 26px) 0 0);
+}
+.js [data-painel].is-aberto { clip-path: none; }
+
+/* Seção que fica: ela gruda quando o pé dela chega ao pé da tela (o paineis.js mede --fica-topo) e a seção
+   seguinte, que continua rolando, passa por cima. Coberta, escurece (só depois de grudar: antes disso a borda de cima dela ainda está na tela, e
+   escurecer ali desenharia uma linha entre duas seções da mesma cor). */
+.js [data-fica] {
+  position: sticky;
+  top: var(--fica-topo, 0px);
+  z-index: 3;
+}
+.js [data-fica]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #000;
+  opacity: calc(var(--cobre, 0) * 0.5);
+  pointer-events: none;
+}
+.estatica [data-painel] { clip-path: none; }

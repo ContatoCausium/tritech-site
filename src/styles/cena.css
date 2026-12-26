@@ -1,0 +1,148 @@
+/* Cena do hero e da pilha. A seção é alta e o palco fica preso no topo (sticky); o cena.js lê quanto já se rolou
+   dentro dela e passa para o WebGL e para os textos. A seção seguinte sobe por cima do palco ainda preso. */
+.cena {
+  --cena-pin: 4.3; /* telas de rolagem com o palco preso (o cena.js lê este número) */
+  position: relative;
+  z-index: 1;
+  height: calc(var(--vh) * (1 + var(--cena-pin)));
+  background: var(--papel);
+}
+.cena__palco { position: sticky; top: 0; height: var(--vh); overflow: clip; }
+.cena__fundo { position: absolute; inset: 0; background: var(--tinta); opacity: var(--escuro, 0); }
+
+/* a moldura do vídeo: é o que se vê na primeira pintura e sem WebGL; com a pilha no ar ela some (o vídeo segue
+   tocando, é a textura da camada do meio) */
+.hero__moldura {
+  position: absolute;
+  left: var(--borda);
+  right: var(--borda);
+  top: var(--barra-h);
+  bottom: var(--borda);
+  border-radius: 18px;
+  overflow: hidden;
+  /* o pôster (o 1º quadro do vídeo) também é o fundo da moldura: entre o play e o primeiro quadro decodificado o
+     <video> fica vazio por um instante, e sem isto a moldura piscaria escura */
+  background: #16181a url('/video/montagem.webp') center / cover no-repeat;
+}
+.hero__video { width: 100%; height: 100%; object-fit: cover; }
+.hero__moldura::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.36); }
+.gl-no-ar .hero__moldura { visibility: hidden; }
+.cena__gl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+.gl-no-ar .cena__gl { opacity: 1; }
+
+.hero__titulo {
+  position: absolute;
+  left: var(--margem);
+  right: var(--margem);
+  top: calc(var(--barra-h) + (100% - var(--barra-h) - var(--borda)) / 2);
+  z-index: 3;
+  translate: 0 -52%;
+  text-align: center;
+  color: #fff;
+  font-size: calc(68 * var(--u));
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+/* o título do hero entra ao carregar e sai quando a pilha começa a abrir; volta se a página volta ao topo */
+.js .hero__titulo .l > span { transform: translateY(128%); transition: transform 0.45s var(--sai); }
+.js .hero__titulo.is-vez .l > span { transform: none; transition: transform 1.25s var(--entra) calc(var(--i) * 130ms + var(--espera, 0ms)); }
+
+/* ---------- textos da pilha ---------- */
+.cena__texto {
+  --espera: 0ms;
+  position: absolute;
+  z-index: 3;
+  color: #fff;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s 0.4s;
+}
+.cena__texto.is-vez { visibility: visible; pointer-events: auto; transition: visibility 0s; }
+.cena__texto--centro {
+  left: 50%;
+  bottom: calc(74 * var(--u));
+  width: min(100% - 2 * var(--margem), 720px);
+  translate: -50% 0;
+  text-align: center;
+}
+.cena__texto--esq, .cena__texto--dir { top: 50%; width: min(34vw, 372px); translate: 0 -50%; }
+.cena__texto--esq { left: calc(132 * var(--u)); --espera: 420ms; }
+.cena__texto--dir { right: calc(132 * var(--u)); --espera: 480ms; }
+
+.cena__rotulo { display: flex; align-items: center; gap: 9px; color: var(--apoio-tinta); margin-bottom: 26px; }
+.cena__rotulo i { width: 7px; height: 7px; border-radius: 2px; background: var(--acento); }
+.cena__titulo {
+  font-size: max(26px, calc(36 * var(--u)));
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+.cena__p { margin-top: 14px; font-size: 16px; line-height: 1.5; letter-spacing: -0.006em; color: var(--apoio-tinta); text-wrap: pretty; }
+.cena__btn { margin-top: 30px; }
+.cena__clientes { display: flex; align-items: center; gap: 22px; margin-top: 44px; color: #fff; }
+.cena__clientes li { opacity: 0.72; transition: opacity 0.3s, transform 0.4s var(--entra); }
+.cena__clientes svg { width: 26px; height: 26px; }
+@media (hover: hover) { .cena__clientes li:hover { opacity: 1; transform: translateY(-3px); } }
+
+/* entrada e saída por tempo: as linhas do título sobem, o resto sobe um nada e acende */
+.cena__texto .l > span { transform: translateY(128%); transition: transform 0.32s var(--sai); }
+.cena__texto > :not(.cena__titulo) { opacity: 0; transform: translateY(18px); transition: opacity 0.3s, transform 0.3s var(--sai); }
+.cena__texto.is-vez .l > span { transform: none; transition: transform 1.05s var(--entra) calc(var(--i) * 110ms + var(--espera)); }
+.cena__texto.is-vez > :not(.cena__titulo) { opacity: 1; transform: none; transition: opacity 0.8s var(--entra) var(--d), transform 0.95s var(--entra) var(--d); }
+.cena__texto > .cena__rotulo { --d: var(--espera); }
+.cena__texto > .cena__p { --d: calc(var(--espera) + 240ms); }
+.cena__texto > .cena__btn { --d: calc(var(--espera) + 330ms); }
+.cena__texto > .cena__clientes { --d: calc(var(--espera) + 420ms); }
+/* o botão guarda as próprias transições (cor e clique) depois de entrar */
+.cena__texto.is-vez > .cena__btn { transition: opacity 0.8s var(--entra) var(--d), transform 0.2s var(--entra), color 0.35s var(--entra); }
+
+/* ---------- celular: a pilha fica no alto, os textos embaixo ---------- */
+@media (max-width: 900px) {
+  .cena { --cena-pin: 4; }
+  .hero__titulo { font-size: calc(39 * var(--u)); line-height: 1.08; left: 18px; right: 18px; }
+  .hero__titulo .l > span { text-wrap: balance; }
+  .cena__texto--centro, .cena__texto--esq, .cena__texto--dir {
+    left: var(--margem);
+    right: var(--margem);
+    top: auto;
+    bottom: calc(34 * var(--u) + env(safe-area-inset-bottom));
+    width: auto;
+    translate: none;
+    text-align: left;
+  }
+  .cena__texto--esq, .cena__texto--dir { --espera: 300ms; }
+  .cena__rotulo { margin-bottom: 14px; }
+  .cena__titulo { font-size: calc(30 * var(--u)); }
+  .cena__p { margin-top: 10px; font-size: 15px; }
+  .cena__btn { margin-top: 18px; }
+  .cena__clientes { margin-top: 22px; gap: 18px; }
+  .cena__clientes svg { width: 22px; height: 22px; }
+}
+
+/* ---------- sem WebGL, sem JS ou com movimento reduzido: a cena vira uma coluna ---------- */
+:is(html.estatica, html:not(.js)) .cena { height: auto; padding-bottom: 96px; }
+:is(html.estatica, html:not(.js)) .cena__palco { position: relative; height: auto; overflow: visible; }
+:is(html.estatica, html:not(.js)) :is(.cena__fundo, .cena__gl) { display: none; }
+:is(html.estatica, html:not(.js)) .hero__moldura {
+  position: relative; inset: auto; visibility: visible;
+  margin: var(--barra-h) var(--borda) 0;
+  height: calc(var(--vh) - var(--barra-h) - var(--borda));
+}
+:is(html.estatica, html:not(.js)) .hero__titulo { top: calc(var(--barra-h) + (var(--vh) - var(--barra-h) - var(--borda)) / 2); }
+:is(html.estatica, html:not(.js)) .hero__titulo .l > span { transform: none; }
+:is(html.estatica, html:not(.js)) .cena__texto {
+  position: relative; inset: auto; translate: none; visibility: visible; pointer-events: auto;
+  width: min(100% - 2 * var(--margem), 640px); margin: 88px auto 0; text-align: left; color: var(--texto);
+}
+:is(html.estatica, html:not(.js)) .cena__texto .l > span,
+:is(html.estatica, html:not(.js)) .cena__texto > * { opacity: 1; transform: none; }
+:is(html.estatica, html:not(.js)) :is(.cena__p, .cena__rotulo, .cena__clientes) { color: var(--apoio); }
+
+/* celular baixo (o iPhone com as barras do Safari na tela): o texto encolhe um pouco para não encostar na pilha */
+@media (max-width: 900px) and (max-height: 620px) {
+  .cena__clientes { display: none; }
+  .cena__p { font-size: 14px; }
+  .cena__btn { margin-top: 14px; height: 44px; }
+  .cena__rotulo { margin-bottom: 10px; }
+}

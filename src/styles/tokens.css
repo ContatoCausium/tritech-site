@@ -1,0 +1,81 @@
+/* Tokens da Bilda. As cores entram por papel (o que a cor faz), nunca pelo nome dela: trocar a marca de cor é
+   mexer só nos blocos de tema abaixo. O tema ativo vem do atributo data-tema do <html> (?tema=obra|anil|lima|carmim). */
+:root {
+  /* neutros, iguais em todos os temas */
+  --tinta: #0b0b0c; /* preto da cena do hero, da prova e do rodapé */
+  --papel: #ffffff; /* página do hero e seções brancas */
+  --nevoa: #ececee; /* painel cinza-claro dos setores e dos casos */
+  --cartao: #f3f3f4; /* cartão sobre o branco */
+  --texto: #0b0b0c;
+  --apoio: #6a6a70; /* texto de apoio sobre claro */
+  --apoio-tinta: #b4b4ba; /* texto de apoio sobre o preto */
+  --fio: rgb(11 11 12 / 0.12);
+  --fio-tinta: rgb(255 255 255 / 0.18);
+
+  /* tema obra (padrão): laranja de obra em bloco, fecho em cimento */
+  --acento: #ff5a12; /* botões da cena, cartão da prova, coluna ativa */
+  --acento-tinta: #0b0b0c; /* texto em cima do acento */
+  --acento-apagado: rgb(11 11 12 / 0.24); /* palavra ainda não acesa em cima do acento */
+  --acento-texto: #e04a05; /* o acento usado como cor de texto sobre fundo claro */
+  --fecho: #d9d5cc; /* painel do fecho */
+  --fecho-tinta: #0b0b0c;
+
+  --f-texto: 'Onest Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* curvas da casa: tudo que entra, tudo que sai, e o vai e volta das trocas de estado */
+  --entra: cubic-bezier(0.25, 1, 0.5, 1);
+  --sai: cubic-bezier(0.5, 0, 0.75, 0);
+  --troca: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* escala de site: 1 px de desenho até 1280 de largura, encolhe abaixo, nunca cresce */
+  --su: min(1px, 100vw / 1280);
+  /* escala de cena (hero e pilha): acompanha a tela */
+  --u: min(100vw / 1440, 100svh / 900);
+
+  --margem: calc(40 * var(--su));
+  --largura: 1200px;
+  --borda: 20px; /* a página que sobra em volta das molduras e dos painéis */
+  --barra-h: 84px;
+  --vh: 100svh; /* o main.js troca pela altura da janela em px, fixa enquanto a barra do celular sobe e desce */
+}
+
+/* tema tritech (padrão): o azul do degradê da logo, fecho em azul-claro */
+[data-tema='tritech'] {
+  --acento: #0a66ff;
+  --acento-tinta: #ffffff;
+  --acento-apagado: rgb(255 255 255 / 0.32);
+  --acento-texto: #0a58e0;
+  --fecho: #d3e6f7;
+}
+[data-tema='anil'] {
+  --acento: #3d3ff2;
+  --acento-tinta: #ffffff;
+  --acento-apagado: rgb(255 255 255 / 0.3);
+  --acento-texto: #3336e6;
+  --fecho: #cfd2f6;
+}
+[data-tema='lima'] {
+  --acento: #c8f43a;
+  --acento-tinta: #0b0b0c;
+  --acento-apagado: rgb(11 11 12 / 0.22);
+  --acento-texto: #5c8a00;
+  --fecho: #dfe6c9;
+}
+[data-tema='carmim'] {
+  --acento: #c4153c;
+  --acento-tinta: #ffffff;
+  --acento-apagado: rgb(255 255 255 / 0.3);
+  --acento-texto: #bd1238;
+  --fecho: #ead8d1;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --su: min(1px, 100vw / 390);
+    --u: min(100vw / 390, 100svh / 844);
+    --margem: 20px;
+    --borda: 10px;
+    --barra-h: 64px;
+  }
+}

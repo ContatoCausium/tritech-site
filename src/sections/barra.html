@@ -1,0 +1,76 @@
+<header class="barra" data-barra data-tom="claro">
+  <div class="barra__linha">
+    <a class="marca" href="#topo" aria-label="TriTech, voltar ao início">
+      <svg class="marca__simbolo" viewBox="167 159 916 916" aria-hidden="true"><defs><linearGradient id="tt-barra" gradientUnits="userSpaceOnUse" x1="432" y1="752" x2="1083" y2="231"><stop offset="0" stop-color="#0055ff"/><stop offset="1" stop-color="#00f0ff"/></linearGradient></defs><path fill="currentColor" d="M280 231h455L432 497v-57H167z"/><path fill="url(#tt-barra)" d="M807 231h276L968 440H808L432 752V558z"/><path fill="currentColor" d="M779 527v318L502 1003V755z"/></svg>
+      <span class="marca__nome">tritech</span>
+    </a>
+
+    <nav class="barra__nav" aria-label="Principal">
+      <button class="barra__link" type="button" data-menu="servicos" aria-expanded="false" aria-controls="menu-servicos"><span>Serviços</span></button>
+      <button class="barra__link" type="button" data-menu="setores" aria-expanded="false" aria-controls="menu-setores"><span>Projetos</span></button>
+      <a class="barra__link" href="#camadas"><span>Como fazemos</span></a>
+      <a class="barra__link" href="#notas"><span>Novidades</span></a>
+    </nav>
+
+    <div class="barra__acoes">
+      <a class="btn btn--p btn--fio barra__entrar" href="#sites">Ver projetos</a>
+      <a class="btn btn--p barra__cta" href="#fecho">Fale com a TriTech</a>
+      <button class="barra__hamb" type="button" aria-label="Abrir o menu" aria-expanded="false" aria-controls="menu-celular">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- menus grandes: abrem ao passar o cursor, ao clicar e pelo teclado; a foto troca com o item apontado -->
+  <div class="menu" id="menu-servicos" data-menu-painel="servicos" hidden>
+    <div class="menu__dentro">
+      <div class="menu__col">
+        <p class="rotulo menu__rotulo">Construir</p>
+        <a class="menu__item" href="#sites" data-foto="pf-sites"><span>Sites e landing pages</span></a>
+        <a class="menu__item" href="#camadas" data-foto="07-central"><span>Software sob medida</span></a>
+        <a class="menu__item" href="#camadas" data-foto="detalhe-rota"><span>SaaS e CRM</span></a>
+      </div>
+      <div class="menu__col">
+        <p class="rotulo menu__rotulo">Crescer</p>
+        <a class="menu__item" href="#camadas" data-foto="02-enfermaria"><span>Chatbots e automação</span></a>
+        <a class="menu__item" href="#artes" data-foto="pf-artes"><span>Artes para redes sociais</span></a>
+        <a class="menu__item" href="#identidade" data-foto="pf-identidade"><span>Identidade visual</span></a>
+      </div>
+      <figure class="menu__foto" aria-hidden="true"></figure>
+    </div>
+  </div>
+
+  <div class="menu" id="menu-setores" data-menu-painel="setores" hidden>
+    <div class="menu__dentro">
+      <div class="menu__col">
+        <p class="rotulo menu__rotulo">Por tipo</p>
+        <a class="menu__item" href="#sites" data-foto="pf-sites"><span>Sites</span></a>
+        <a class="menu__item" href="#artes" data-foto="pf-artes"><span>Artes para redes sociais</span></a>
+        <a class="menu__item" href="#identidade" data-foto="pf-identidade"><span>Identidade visual</span></a>
+      </div>
+      <div class="menu__col">
+        <p class="rotulo menu__rotulo">Por cliente</p>
+        <a class="menu__item" href="#site-yasmim" data-foto="pf-yasmim"><span>Dra. Yasmim Oliveira</span></a>
+        <a class="menu__item" href="#site-jennefer" data-foto="pf-jennefer"><span>Jennefer Panta</span></a>
+        <a class="menu__item" href="#site-willams" data-foto="pf-willams"><span>Willams Amaral</span></a>
+        <a class="menu__item" href="#site-serenitas" data-foto="pf-serenitas"><span>Serenitas</span></a>
+        <a class="menu__item" href="#site-filipi" data-foto="pf-filipi"><span>Filipi Moraes</span></a>
+      </div>
+      <figure class="menu__foto" aria-hidden="true"></figure>
+    </div>
+  </div>
+</header>
+
+<!-- menu do celular: folha que desce do topo com os links grandes -->
+<div class="folha" id="menu-celular" hidden>
+  <nav class="folha__nav" aria-label="Menu">
+    <a class="folha__link" href="#sites"><span>Sites</span></a>
+    <a class="folha__link" href="#artes"><span>Artes</span></a>
+    <a class="folha__link" href="#identidade"><span>Identidade visual</span></a>
+    <a class="folha__link" href="#camadas"><span>Serviços</span></a>
+    <a class="folha__link" href="#notas"><span>Novidades</span></a>
+  </nav>
+  <a class="btn btn--acento folha__cta" href="#fecho">Fale com a TriTech
+    <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a>
+</div>

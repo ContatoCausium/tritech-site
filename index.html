@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TriTech · Tecnologia que transforma ideias em soluções reais</title>
+  <meta name="claude:search" content="Site da TriTech, empresa de tecnologia: sites, software sob medida, SaaS, CRM, chatbots e artes para redes sociais. Landing page com vídeo no topo que vira uma pilha de placas em 3D ao rolar, seções de serviços, setores, projetos e contato. Página institucional de software house.">
+  <meta name="description" content="A TriTech cria sites, software sob medida, SaaS, CRM, chatbots e artes para redes sociais para o seu negócio vender mais e perder menos tempo.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/marca.svg" type="image/svg+xml">
+  <!-- primeira pintura: nunca a página crua. O tema (?tema=) liga aqui, antes de qualquer arquivo; a folha do site
+       vem em <link> (segura a pintura até chegar), nunca pelo JS. O que entra por tempo só se esconde com o JS no ar
+       (classe .js); se ele não subir em 4 s, a trava cai e a página aparece inteira. -->
+  <script>
+    (function () {
+      var d = document.documentElement, q = new URLSearchParams(location.search);
+      var temas = ['tritech', 'obra', 'anil', 'lima', 'carmim'], t = q.get('tema');
+      d.dataset.tema = temas.indexOf(t) < 0 ? 'tritech' : t;
+      d.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido', 'estatica');
+      setTimeout(function () { if (!window.__bildaViva) d.classList.remove('js'); }, 4000);
+    })();
+  </script>
+  <style>
+    html { background: #fff; color: #0b0b0c; }
+    body { margin: 0; }
+    /* nada de transição no primeiro quadro: a trava sai depois de dois quadros (main.js) */
+    html:not(.assentou) *, html:not(.assentou) *::before, html:not(.assentou) *::after { transition: none !important; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css">
+  <link rel="preload" as="image" href="/video/montagem.webp" fetchpriority="high">
+</head>
+<body>
+  <a class="pular" href="#prova">Pular para o conteúdo</a>
+
+  <!-- @secao barra -->
+
+  <main>
+    <!-- @secao cena -->
+    <!-- @secao prova -->
+    <!-- @secao sites -->
+    <!-- @secao artes -->
+    <!-- @secao identidade -->
+    <!-- @secao camadas -->
+    <!-- @secao notas -->
+    <!-- @secao fecho -->
+  </main>
+
+  <!-- @secao rodape -->
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

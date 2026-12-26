@@ -1,0 +1,114 @@
+/* Casos: mesma névoa dos setores (sem emenda entre as duas). Fila de cartões que rola de lado. */
+.casos { background: var(--nevoa); padding: calc(20 * var(--su)) 0 calc(128 * var(--su)); }
+.casos__topo { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: calc(46 * var(--su)); }
+.casos__setas { display: flex; gap: 8px; padding-bottom: 6px; }
+.seta {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  color: var(--tinta);
+  box-shadow: inset 0 0 0 1px rgb(11 11 12 / 0.22);
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.35s var(--entra), transform 0.2s var(--entra), opacity 0.3s;
+}
+.seta::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--tinta); transform: translateY(101%); transition: transform 0.45s var(--entra); }
+.seta svg { width: 13px; height: 13px; transition: transform 0.45s var(--entra); }
+@media (hover: hover) {
+  html:not(.is-scrolling) .seta:not(:disabled):hover { color: #fff; }
+  html:not(.is-scrolling) .seta:not(:disabled):hover::before { transform: none; }
+  html:not(.is-scrolling) .seta[data-anda='1']:not(:disabled):hover svg { transform: translateX(3px); }
+  html:not(.is-scrolling) .seta[data-anda='-1']:not(:disabled):hover svg { transform: translateX(-3px); }
+}
+.seta:focus-visible { color: #fff; }
+.seta:focus-visible::before { transform: none; }
+.seta:active { transform: scale(0.94); }
+.seta:disabled { opacity: 0.32; cursor: default; }
+
+.casos__janela {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  padding-inline: max(var(--margem), calc((100vw - var(--largura)) / 2));
+  scroll-padding-inline: max(var(--margem), calc((100vw - var(--largura)) / 2));
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+}
+.casos__janela::-webkit-scrollbar { display: none; }
+/* em tela larga a fila não vai de borda a borda: fica na largura do site e some num esmaecido nas pontas */
+@media (min-width: 1281px) {
+  .casos__janela {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 40px;
+    scroll-padding-inline: 40px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 96px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 96px), transparent 100%);
+  }
+}
+.casos__janela.is-pega { cursor: grabbing; scroll-snap-type: none; }
+.casos__janela:focus-visible { outline-offset: -4px; }
+.casos__trilho { display: flex; gap: 10px; width: max-content; }
+.caso {
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: calc(372 * var(--su));
+  height: calc(340 * var(--su));
+  padding: calc(30 * var(--su));
+  border-radius: 18px;
+  background: #fff;
+  color: var(--tinta);
+  overflow: hidden;
+  isolation: isolate;
+  scroll-snap-align: start;
+  /* os cartões chegam da direita, cada um um pouco depois do outro, presos à rolagem (--chega de 0 a 1) */
+  transform: translateX(calc((1 - var(--chega, 1)) * (90px + var(--n, 0) * 46px)));
+  transition: color 0.4s var(--entra);
+  user-select: none;
+}
+/* a cor entra no cartão a partir do ponto em que o cursor entrou e sai por onde ele saiu */
+.caso::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--acento);
+  clip-path: circle(0% at var(--x) var(--y));
+  transition: clip-path 0.55s var(--sai);
+}
+.caso.is-cheio { color: var(--acento-tinta); }
+.caso.is-cheio::before { clip-path: circle(150% at var(--x) var(--y)); transition: clip-path 0.75s var(--entra); }
+.caso__marca {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: var(--nevoa);
+  color: var(--tinta);
+  transition: background-color 0.4s, transform 0.5s var(--entra);
+}
+.caso__marca svg { width: 24px; height: 24px; }
+.caso.is-cheio .caso__marca { background: #fff; transform: rotate(-8deg) scale(1.06); }
+.caso__frase { margin-top: auto; font-size: calc(20 * var(--su)); line-height: 1.38; letter-spacing: -0.014em; font-weight: 500; text-wrap: pretty; }
+.caso__cliente { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: calc(28 * var(--su)); font-size: 16px; color: var(--apoio); transition: color 0.4s; }
+.caso__setor { font-size: 12px; }
+.caso.is-cheio .caso__cliente { color: inherit; opacity: 0.78; }
+.caso:active { transform: scale(0.985); }
+
+@media (max-width: 760px) {
+  .casos { padding: 6px 0 88px; }
+  .casos__topo { margin-bottom: 30px; }
+  .casos__setas { display: none; }
+  .caso { width: 76vw; height: auto; min-height: 280px; padding: 22px; }
+  .caso__frase { font-size: 18px; }
+}

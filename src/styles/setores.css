@@ -1,0 +1,79 @@
+/* Setores: painel cinza-claro que sobe por cima da prova. Título no alto, e embaixo dele o arco de miniaturas: um
+   disco com o centro abaixo da tela, que o setores.js gira um passo a cada troca da palavra. */
+.setores {
+  --raio: clamp(620px, 76vw, 1180px); /* raio do disco */
+  --lado: clamp(84px, 8.4vw, 126px); /* lado da miniatura em repouso */
+  --topo: calc(var(--vh) * 0.135); /* do alto da seção até o título */
+  --copia: calc(202 * var(--su)); /* altura do título com o botão (o setores.js mede e corrige) */
+  --vao: calc(46 * var(--su)); /* do botão até a foto do alto do arco */
+  /* o alto do arco (o centro da foto maior, que tem 1,62 lado): logo abaixo da cópia da seção */
+  --alto: calc(var(--topo) + var(--copia) + var(--vao) + var(--lado) * 0.81);
+  /* a seção termina um pouco abaixo de onde o arco some pelas laterais */
+  --pe: calc(var(--raio) * 0.25 + var(--lado) * 0.95);
+  height: calc(var(--alto) + var(--pe));
+  background: var(--nevoa);
+  overflow: clip;
+}
+.js .setores { margin-top: calc(var(--vh) * -0.8); }
+.setores__topo {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(26 * var(--su));
+  padding-top: var(--topo);
+  text-align: center;
+}
+.setores__titulo { font-size: calc(64 * var(--su)); }
+/* a palavra que troca: uma janela da altura da linha; a que sai sobe, a que entra vem de baixo, e a largura da
+   janela acompanha a palavra nova (o título fica sempre centrado) */
+.troca {
+  position: relative;
+  display: inline-block;
+  vertical-align: bottom;
+  height: 1.3em;
+  margin: -0.12em 0;
+  overflow: clip;
+  color: var(--acento-texto);
+  white-space: nowrap;
+  transition: width 0.6s var(--troca);
+}
+.troca__palavra { position: absolute; left: 0; top: 0.12em; transform: translateY(120%); transition: transform 0.5s var(--sai); }
+.troca__palavra.is-vez { transform: none; transition: transform 0.7s var(--entra) 0.08s; }
+.troca__palavra.is-saiu { transform: translateY(-120%); }
+html:not(.js) .troca { height: auto; overflow: visible; }
+html:not(.js) .troca__palavra { position: static; transform: none; }
+
+.disco { position: absolute; left: 50%; top: var(--alto); width: 0; height: 0; z-index: 1; touch-action: pan-y; }
+.disco__roda { position: absolute; left: 0; top: var(--raio); }
+.disco__item {
+  position: absolute;
+  left: calc(var(--lado) / -2);
+  top: calc(var(--lado) / -2);
+  width: var(--lado);
+  height: var(--lado);
+  padding: 0;
+  border-radius: 22%;
+  overflow: hidden;
+  background: #d9d9dc;
+  box-shadow: 0 10px 26px -12px rgb(0 0 0 / 0.38);
+  will-change: transform;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.disco__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--entra), filter 0.4s; pointer-events: none; user-select: none; }
+.disco.is-pega { cursor: grabbing; }
+.disco.is-pega .disco__item { cursor: grabbing; }
+@media (hover: hover) {
+  html:not(.is-scrolling) .disco:not(.is-pega) .disco__item:hover img { transform: scale(1.1); }
+}
+.disco__item:active img { transform: scale(0.96); filter: brightness(0.92); }
+.disco__item:focus-visible { outline-offset: 4px; }
+
+@media (max-width: 760px) {
+  /* no celular só cabem três fotos na largura: o arco quase não desce, e a seção acaba logo abaixo dele */
+  .setores { --raio: 168vw; --lado: 20.5vw; --topo: calc(var(--vh) * 0.12); --copia: 132px; --vao: 34px; --pe: calc(var(--lado) * 1.6); }
+  .setores__topo { gap: 20px; }
+  .setores__titulo { font-size: calc(34 * var(--su)); }
+}

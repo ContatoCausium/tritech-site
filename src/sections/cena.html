@@ -1,0 +1,52 @@
+<!-- Hero + pilha: uma cena só, presa enquanto a rolagem conta a história. O vídeo da moldura é o mesmo que o WebGL
+     usa como camada do meio da pilha; sem WebGL (ou com movimento reduzido) ficam a moldura e os textos em coluna. -->
+<section class="cena" id="topo" data-cena data-fundo="cena" aria-label="TriTech: sites, software e automação">
+  <div class="cena__palco">
+    <div class="cena__fundo" aria-hidden="true"></div>
+
+    <div class="hero__moldura">
+      <video class="hero__video" muted playsinline loop preload="auto" poster="/video/montagem.webp" aria-hidden="true" tabindex="-1">
+        <source src="/video/montagem.mp4" type="video/mp4" media="(min-width: 761px)">
+        <source src="/video/montagem-720.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <canvas class="cena__gl" aria-hidden="true"></canvas>
+
+    <h1 class="hero__titulo linhas">
+      <span class="l" style="--i: 0"><span>Sites, sistemas e automação</span></span>
+      <span class="l" style="--i: 1"><span>para o seu negócio vender mais.</span></span>
+    </h1>
+
+    <div class="cena__texto cena__texto--centro" data-fase="centro">
+      <h2 class="cena__titulo linhas">
+        <span class="l" style="--i: 0"><span>Por baixo de toda tela, um sistema inteiro.</span></span>
+      </h2>
+      <p class="cena__p">A TriTech une estratégia, design e tecnologia: o site que apresenta, o sistema que organiza e a automação que atende.</p>
+    </div>
+
+    <div class="cena__texto cena__texto--esq" data-fase="produto">
+      <p class="rotulo cena__rotulo"><i aria-hidden="true"></i>Produto</p>
+      <h2 class="cena__titulo linhas">
+        <span class="l" style="--i: 0"><span>Sites e sistemas</span></span>
+        <span class="l" style="--i: 1"><span>usados de verdade.</span></span>
+      </h2>
+      <p class="cena__p">Site rápido, CRM para não perder contato e SaaS sob medida. A gente entende a rotina do negócio antes de desenhar a primeira tela.</p>
+      <a class="btn btn--acento cena__btn" href="#sites">Ver projetos
+        <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+
+    <div class="cena__texto cena__texto--dir" data-fase="engenharia">
+      <p class="rotulo cena__rotulo"><i aria-hidden="true"></i>Engenharia</p>
+      <h2 class="cena__titulo linhas">
+        <span class="l" style="--i: 0"><span>Uma base pronta para</span></span>
+        <span class="l" style="--i: 1"><span>crescer com você.</span></span>
+      </h2>
+      <p class="cena__p">Código próprio, integração com o WhatsApp e com as ferramentas que você já usa, e suporte depois da entrega.</p>
+      <a class="btn btn--acento cena__btn" href="#camadas">Como fazemos
+        <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+/* Fecho: painel de cor que sobe como cartão. Texto à esquerda, o desenho de linha das placas à direita. */
+.fecho { background: var(--fecho); color: var(--fecho-tinta); overflow: clip; }
+.fecho__dentro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(calc(var(--vh) * 0.9), 760px);
+  padding-block: calc(96 * var(--su));
+}
+.fecho__texto { position: relative; z-index: 1; width: min(100%, 640px); }
+.fecho__titulo { font-size: calc(72 * var(--su)); line-height: 1.02; letter-spacing: -0.03em; font-weight: 400; }
+.fecho__p { max-width: 26em; margin-top: calc(26 * var(--su)); font-size: calc(19 * var(--su)); line-height: 1.5; }
+.fecho__btn { margin-top: calc(34 * var(--su)); height: 52px; --btn-vira: #fff; --btn-vira-tinta: var(--tinta); }
+.js .fecho__btn.entra.is-visto { transition: opacity 0.9s var(--entra) 270ms, transform 0.2s var(--entra), color 0.35s var(--entra); }
+.fecho__desenho { position: absolute; right: calc(-70 * var(--su)); top: 0; width: 62%; height: 100%; }
+
+@media (max-width: 900px) {
+  .fecho__dentro { flex-direction: column; align-items: stretch; min-height: 0; padding-block: 76px 0; }
+  .fecho__titulo { font-size: calc(38 * var(--su)); }
+  .fecho__p { font-size: 17px; margin-top: 18px; }
+  .fecho__btn { margin-top: 26px; width: 100%; justify-content: space-between; }
+  .fecho__desenho { position: relative; right: auto; width: calc(100% + 2 * var(--margem)); margin-inline: calc(-1 * var(--margem)); height: 340px; }
+}

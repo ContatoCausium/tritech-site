@@ -1,0 +1,88 @@
+/* Camadas: painel branco que sobe por cima dos casos. Três colunas em sanfona; a ativa abre, ganha a cor do acento
+   e desenha a camada em linha. Os textos têm largura fixa: a coluna muda de tamanho sem as palavras pularem de linha. */
+.camadas { background: var(--papel); padding: calc(118 * var(--su)) 0 calc(124 * var(--su)); }
+.camadas__titulo { margin-bottom: calc(46 * var(--su)); }
+.sanfona { display: flex; gap: 10px; height: calc(452 * var(--su)); }
+.aba {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(26 * var(--su));
+  border-radius: 18px;
+  background: var(--cartao);
+  color: var(--tinta);
+  overflow: hidden;
+  cursor: pointer;
+  transition: flex-grow 0.8s var(--troca), background-color 0.55s var(--entra), color 0.55s var(--entra);
+  -webkit-tap-highlight-color: transparent;
+}
+.js .aba.entra.is-visto { transition: flex-grow 0.8s var(--troca), background-color 0.55s var(--entra), color 0.55s var(--entra), opacity 0.9s var(--entra) calc(var(--i) * 90ms), transform 1.05s var(--entra) calc(var(--i) * 90ms); }
+.aba.is-ativa { flex-grow: 2.2; background: var(--acento); color: var(--acento-tinta); cursor: default; }
+.aba:focus-visible { outline-offset: -5px; outline-color: var(--tinta); }
+.aba:active:not(.is-ativa) { background: #e9e9eb; }
+.aba__topo { display: flex; align-items: center; gap: 12px; }
+.aba__icone {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--tinta);
+  transition: transform 0.6s var(--entra);
+}
+.aba__icone svg { width: 22px; height: 22px; }
+.aba.is-ativa .aba__icone { transform: rotate(-8deg); }
+.aba__titulo { width: calc(252 * var(--su)); margin-top: auto; }
+.aba__texto {
+  width: calc(252 * var(--su));
+  margin-top: calc(14 * var(--su));
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--apoio);
+  transition: color 0.55s var(--entra);
+}
+.aba.is-ativa .aba__texto { color: inherit; opacity: 0.82; }
+.aba__btn { align-self: flex-start; margin-top: calc(22 * var(--su)); }
+/* nas colunas fechadas o botão é só um contorno */
+.aba:not(.is-ativa) .aba__btn { --btn-fundo: transparent; box-shadow: inset 0 0 0 1px rgb(11 11 12 / 0.2); }
+
+/* o desenho da camada: traços que se desenham quando a coluna abre */
+.aba__desenho {
+  position: absolute;
+  right: calc(26 * var(--su));
+  top: 50%;
+  width: calc(292 * var(--su));
+  translate: 0 -50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.aba__desenho [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.2s; }
+.aba__desenho .cheio { fill: currentColor; stroke: none; opacity: 0; transition: opacity 0.2s; }
+.aba.is-ativa .aba__desenho { opacity: 1; transition: opacity 0.4s 0.3s; }
+.aba.is-ativa .aba__desenho [pathLength] { stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s var(--troca) 0.35s; }
+.aba.is-ativa .aba__desenho [pathLength]:nth-child(2n) { transition-delay: 0.5s; }
+.aba.is-ativa .aba__desenho [pathLength]:nth-child(3n) { transition-delay: 0.65s; }
+.aba.is-ativa .aba__desenho .cheio { opacity: 1; transition: opacity 0.5s 1.2s; }
+
+@media (max-width: 900px) {
+  .camadas { padding: 84px 0 88px; }
+  .camadas__titulo { margin-bottom: 30px; }
+  .sanfona { flex-direction: column; height: auto; }
+  .aba { flex: none; padding: 20px; transition: background-color 0.55s var(--entra), color 0.55s var(--entra); }
+  .aba__titulo, .aba__texto { width: auto; }
+  .aba__titulo { margin-top: 26px; }
+  /* no celular a coluna fechada mostra só o cabeçalho e o título; a aberta mostra tudo */
+  .aba__texto, .aba__btn, .aba__desenho { display: none; }
+  .aba.is-ativa .aba__texto, .aba.is-ativa .aba__btn { display: block; }
+  .aba.is-ativa .aba__btn { display: inline-flex; }
+  .aba.is-ativa .aba__desenho { display: block; position: relative; right: auto; top: auto; translate: none; width: min(100%, 300px); margin: 22px auto 0; }
+}

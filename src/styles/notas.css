@@ -1,0 +1,123 @@
+/* Notas: grade de cinco cartões (um grande com foto, quatro pequenos). */
+.notas { background: var(--papel); padding: calc(8 * var(--su)) 0 calc(118 * var(--su)); }
+/* o título entra com uma varredura de cor: cada linha vai do acento à tinta (--v de 0 a 1, por tempo) */
+@property --v { syntax: '<number>'; inherits: true; initial-value: 0; }
+.notas__titulo { margin-bottom: calc(48 * var(--su)); text-align: center; }
+.notas__titulo .vl {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.js .notas__titulo .vl {
+  --v: 0;
+  color: transparent;
+  background: linear-gradient(90deg,
+    var(--tinta) calc(var(--v) * 150% - 50%),
+    var(--acento) calc(var(--v) * 150% - 24%),
+    rgb(11 11 12 / 0) calc(var(--v) * 150%));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.js .notas__titulo.is-visto .vl { --v: 1; transition: --v 1.5s var(--troca); }
+.js .notas__titulo.is-visto .vl + .vl { transition-delay: 0.22s; }
+.reduzido .notas__titulo .vl { color: var(--tinta); background: none; }
+
+.grade { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: calc(276 * var(--su)); gap: 10px; }
+.nota {
+  position: relative;
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  padding: calc(20 * var(--su));
+  border-radius: 18px;
+  background: var(--cartao);
+  color: var(--tinta);
+  overflow: hidden;
+  isolation: isolate;
+}
+.nota--grande { grid-column: span 6; grid-row: span 2; padding: calc(28 * var(--su)); color: #fff; }
+.nota__tag { display: inline-flex; align-items: center; gap: 8px; }
+.nota__tag i { width: 7px; height: 7px; border-radius: 2px; background: var(--acento); }
+.nota__titulo { margin-top: auto; font-size: 17px; line-height: 1.32; letter-spacing: -0.012em; font-weight: 500; text-wrap: pretty; }
+.nota--grande .nota__titulo { max-width: 15em; font-size: calc(32 * var(--su)); line-height: 1.16; letter-spacing: -0.02em; font-weight: 400; }
+
+/* cartão com foto: a foto mora numa moldura no alto (nos pequenos) ou cobre o cartão (no grande) */
+.nota--foto img { transition: transform 1.2s var(--entra); }
+.nota--foto:not(.nota--grande) { padding-top: calc(20 * var(--su) + 56%); }
+.nota--foto:not(.nota--grande) img {
+  position: absolute;
+  left: calc(10 * var(--su));
+  right: calc(10 * var(--su));
+  top: calc(10 * var(--su));
+  width: calc(100% - 20 * var(--su));
+  height: 54%;
+  object-fit: cover;
+  border-radius: 11px;
+  clip-path: inset(0 round 11px);
+}
+.nota--foto:not(.nota--grande) .nota__tag { position: absolute; left: calc(22 * var(--su)); top: calc(22 * var(--su)); z-index: 1; color: #fff; }
+.nota--grande img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.nota--grande::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.34) 0%, rgb(0 0 0 / 0) 30%, rgb(0 0 0 / 0) 46%, rgb(0 0 0 / 0.72) 100%);
+}
+.nota--cor { background: var(--acento); color: var(--acento-tinta); }
+.nota--cor .nota__tag i { background: currentColor; }
+.nota--tinta { background: var(--tinta); color: #fff; }
+.nota--tinta .nota__titulo, .nota--cor .nota__titulo { font-size: calc(22 * var(--su)); line-height: 1.22; letter-spacing: -0.016em; font-weight: 400; }
+/* as duas marcas lado a lado, com um fio no meio */
+.nota__dupla { display: flex; align-items: center; gap: 14px; margin: auto 0; font-size: calc(30 * var(--su)); letter-spacing: -0.045em; line-height: 1; }
+.nota__dupla b { font-weight: 600; }
+.nota__dupla s { width: 1px; height: 1.2em; background: currentColor; opacity: 0.5; }
+.nota--cor .nota__titulo { margin-top: 0; }
+
+/* a seta mora no canto: aparece e anda na diagonal quando o cartão é apontado */
+.nota__seta {
+  position: absolute;
+  right: calc(16 * var(--su));
+  top: calc(16 * var(--su));
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--tinta);
+  opacity: 0;
+  transform: translate(-8px, 8px) scale(0.8);
+  transition: opacity 0.3s, transform 0.5s var(--entra);
+}
+.nota__seta svg { width: 13px; height: 13px; }
+@media (hover: hover) {
+  html:not(.is-scrolling) .nota:hover .nota__seta { opacity: 1; transform: none; }
+  html:not(.is-scrolling) .nota--foto:hover img { transform: scale(1.06); }
+}
+.nota:focus-visible { outline-offset: 4px; }
+.nota:focus-visible .nota__seta, .nota.is-toque .nota__seta { opacity: 1; transform: none; }
+.nota:active { transform: scale(0.988); transition: transform 0.2s var(--entra); }
+.js .nota.entra.is-visto:active { transform: scale(0.988); }
+
+@media (max-width: 900px) {
+  .notas { padding: 0 0 84px; }
+  .notas__titulo { margin-bottom: 30px; text-align: left; }
+  .notas__titulo .vl { margin-inline: 0; }
+  /* no celular a segunda frase vira subtítulo */
+  .notas__titulo .vl + .vl { margin-top: 12px; font-size: 18px; line-height: 1.4; letter-spacing: -0.008em; }
+  .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+  .nota { grid-column: span 1; min-height: 232px; padding: 16px; }
+  .nota--grande { grid-column: span 2; grid-row: auto; min-height: 380px; padding: 20px; }
+  .nota--grande .nota__titulo { font-size: 26px; }
+  .nota--foto:not(.nota--grande) { padding-top: calc(16px + 52%); }
+  .nota__titulo { font-size: 15px; }
+  .nota--tinta .nota__titulo, .nota--cor .nota__titulo { font-size: 18px; }
+  .nota__dupla { font-size: 22px; gap: 10px; }
+}
+
+/* TriTech: o nome do caso é mais longo que o da demo */
+@media (max-width: 760px) { .nota__dupla { font-size: 17px; gap: 8px; } }

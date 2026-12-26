@@ -1,0 +1,150 @@
+/* Prova. A seção começa 0,9 tela antes do fim da cena da pilha: o cartão sobe por cima da pilha ainda presa. O palco
+   fica preso enquanto a frase acende e, no fim, o painel dos setores sobe por cima dele. */
+.prova {
+  --prova-pin: 1.5; /* telas de rolagem com o palco preso (o prova.js lê este número) */
+  position: relative;
+  z-index: 2;
+  height: calc(var(--vh) * (1 + var(--prova-pin)));
+  margin-top: calc(var(--vh) * -0.9);
+}
+/* o preto da seção só começa depois do trecho que cobre a pilha: ali o fundo é o da própria cena, sem emenda */
+.prova::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--vh) * 0.9) 0 0 0;
+  background: var(--tinta);
+}
+.prova__palco { position: sticky; top: 0; height: var(--vh); overflow: clip; }
+/* coberto pelos setores, o quadro recua um nada e escurece */
+.prova__quadro {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 42%;
+  transform: scale(calc(1 - var(--cobre, 0) * 0.05));
+}
+.prova__quadro::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: calc(var(--cobre, 0) * 0.62);
+  pointer-events: none;
+}
+
+.prova__cartao {
+  position: absolute;
+  left: var(--borda);
+  top: 16%;
+  width: calc(71% - var(--borda));
+  height: 68%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(44 * var(--u)) calc(54 * var(--u));
+  border-radius: 18px;
+  background: var(--acento);
+  color: var(--acento-tinta);
+}
+.prova__frase {
+  max-width: 17.5em;
+  font-size: calc(64 * var(--u));
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+  font-weight: 400;
+}
+/* cada linha acende numa varredura contínua: a tinta final, uma ponta clara e o apagado à frente (--v de 0 a 1) */
+.prova__frase .vl {
+  --v: 0;
+  display: block;
+  width: fit-content;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(90deg,
+    var(--acento-tinta) calc(var(--v) * 134% - 34%),
+    color-mix(in srgb, var(--acento-tinta) 40%, #fff) calc(var(--v) * 134% - 20%),
+    var(--acento-apagado) calc(var(--v) * 134%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+html:not(.js) .prova__frase, .reduzido .prova__frase .vl { color: var(--acento-tinta); background: none; }
+.prova__fonte { font-size: 15px; letter-spacing: -0.004em; opacity: 0.72; }
+
+/* a janela em pé: três fotos, uma por vez; a que sai sobe, a que entra vem de baixo */
+.prova__janela {
+  position: absolute;
+  right: var(--borda);
+  top: 16%;
+  width: calc(29% - var(--borda) - 10px);
+  aspect-ratio: 4 / 5;
+  max-height: 68%;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #17181a;
+  /* enquanto o palco sobe, a janela vem um pouco atrasada */
+  transform: translateY(calc(var(--atraso, 0) * 1px));
+}
+.prova__fotos, .prova__fotos img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.prova__fotos img { object-fit: cover; transform: translateY(101%); transition: transform 0.85s var(--troca); }
+.prova__fotos img.is-vez { transform: none; }
+.prova__fotos img.is-antes { transform: translateY(-101%); }
+html:not(.js) .prova__fotos img:first-child { transform: none; }
+/* a alça de seleção marca a tela do aparelho em cada foto (a mesma marca das placas da pilha) */
+.prova__alca {
+  position: absolute;
+  left: var(--x, 30%);
+  top: var(--y, 20%);
+  width: var(--l, 40%);
+  height: var(--a, 30%);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  border-radius: 3px;
+  transition: left 0.85s var(--troca), top 0.85s var(--troca), width 0.85s var(--troca), height 0.85s var(--troca), opacity 0.4s;
+  pointer-events: none;
+}
+.prova__alca i { position: absolute; width: 7px; height: 7px; background: #fff; border-radius: 1px; }
+.prova__alca i:nth-child(1) { left: -4px; top: -4px; }
+.prova__alca i:nth-child(2) { right: -4px; top: -4px; }
+.prova__alca i:nth-child(3) { left: -4px; bottom: -4px; }
+.prova__alca i:nth-child(4) { right: -4px; bottom: -4px; }
+html:not(.js) .prova__alca { display: none; }
+
+@media (max-width: 900px) {
+  .prova { --prova-pin: 1.35; }
+  .prova__cartao {
+    left: var(--borda);
+    right: var(--borda);
+    top: calc(var(--barra-h) + 6px);
+    width: auto;
+    height: 47%;
+    padding: 24px 22px;
+    border-radius: 16px;
+  }
+  .prova__frase { font-size: calc(35 * var(--u)); line-height: 1.08; }
+  .prova__fonte { font-size: 13px; }
+  .prova__janela {
+    top: auto;
+    bottom: calc(var(--borda) + 26px);
+    right: var(--borda);
+    width: 52%;
+    max-height: 36%;
+    aspect-ratio: 4 / 5;
+    border-radius: 16px;
+  }
+}
+
+/* sem JS ou com movimento reduzido: sem palco preso, o cartão e a foto em fluxo normal */
+:is(html.estatica, html:not(.js)) .prova { height: auto; margin-top: 0; background: var(--tinta); padding: 24px var(--borda) 80px; }
+:is(html.estatica, html:not(.js)) .prova::before { display: none; }
+:is(html.estatica, html:not(.js)) .prova__palco { position: relative; height: auto; overflow: visible; }
+:is(html.estatica, html:not(.js)) .prova__quadro { position: relative; display: grid; gap: 10px; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); align-items: start; }
+:is(html.estatica, html:not(.js)) :is(.prova__cartao, .prova__janela) { position: relative; inset: auto; width: auto; height: auto; max-height: none; }
+:is(html.estatica, html:not(.js)) .prova__cartao { min-height: 420px; }
+@media (max-width: 900px) {
+  :is(html.estatica, html:not(.js)) .prova__quadro { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) and (max-height: 620px) {
+  .prova__cartao { height: 44%; padding: 18px 20px; }
+  .prova__janela { max-height: 33%; bottom: calc(var(--borda) + 14px); }
+}

@@ -1,0 +1,38 @@
+<!-- Casos: fila de cartões para arrastar (ou andar pelas setas). No hover, a cor entra no cartão a partir do ponto
+     em que o cursor entrou. -->
+<section class="casos" id="casos" data-fundo="nevoa" data-fica aria-labelledby="casos-titulo">
+  <div class="casos__topo cont">
+    <h2 class="h2 linhas" id="casos-titulo">
+      <span class="l" style="--i: 0"><span>Projetos que já</span></span>
+      <span class="l" style="--i: 1"><span>estão no ar.</span></span>
+    </h2>
+    <div class="casos__setas entra" style="--i: 2">
+      <button class="seta" type="button" data-anda="-1" aria-label="Casos anteriores"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 2L4 6l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="seta" type="button" data-anda="1" aria-label="Próximos casos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+  <div class="casos__janela" data-trilho tabindex="0" aria-label="Casos de clientes, role de lado">
+    <ul class="casos__trilho">
+      <li class="caso" data-caso>
+        <span class="caso__marca"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 7l10 15L24 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></span>
+        <p class="caso__frase">Tratamentos reunidos e o botão de agendar consulta em destaque.</p>
+        <p class="caso__cliente"><span>Dra. Yasmim Oliveira</span><span class="caso__setor rotulo">Odontologia</span></p>
+      </li>
+      <li class="caso" data-caso>
+        <span class="caso__marca"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="14" cy="14" r="3" fill="currentColor"/></svg></span>
+        <p class="caso__frase">[preencher: o que foi feito neste projeto]</p>
+        <p class="caso__cliente"><span>[preencher: cliente]</span><span class="caso__setor rotulo">Software</span></p>
+      </li>
+      <li class="caso" data-caso>
+        <span class="caso__marca"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 19c0-8 5-12 9-12s9 4 9 12M5 19h18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <p class="caso__frase">[preencher: o que foi feito neste projeto]</p>
+        <p class="caso__cliente"><span>[preencher: cliente]</span><span class="caso__setor rotulo">CRM</span></p>
+      </li>
+      <li class="caso" data-caso>
+        <span class="caso__marca"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 18H4z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></span>
+        <p class="caso__frase">[preencher: o que foi feito neste projeto]</p>
+        <p class="caso__cliente"><span>[preencher: cliente]</span><span class="caso__setor rotulo">Redes sociais</span></p>
+      </li>
+    </ul>
+  </div>
+</section>
