@@ -6,6 +6,22 @@
   <title>TriTech · Tecnologia que transforma ideias em soluções reais</title>
   <meta name="claude:search" content="Site da TriTech, empresa de tecnologia: sites, software sob medida, SaaS, CRM, chatbots e artes para redes sociais. Landing page com vídeo no topo que vira uma pilha de placas em 3D ao rolar, seções de serviços, setores, projetos e contato. Página institucional de software house.">
   <meta name="description" content="A TriTech cria sites, software sob medida, SaaS, CRM, chatbots e artes para redes sociais para o seu negócio vender mais e perder menos tempo.">
+  <link rel="canonical" href="https://tritech-site-beige.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TriTech">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://tritech-site-beige.vercel.app/">
+  <meta property="og:title" content="TriTech · Sites, sistemas e automação para o seu negócio vender mais">
+  <meta property="og:description" content="Sites, software sob medida, CRM, chatbots e artes para redes sociais, feitos por um time só.">
+  <meta property="og:image" content="https://tritech-site-beige.vercel.app/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TriTech: sites, sistemas e automação para o seu negócio vender mais">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TriTech · Sites, sistemas e automação para o seu negócio vender mais">
+  <meta name="twitter:description" content="Sites, software sob medida, CRM, chatbots e artes para redes sociais, feitos por um time só.">
+  <meta name="twitter:image" content="https://tritech-site-beige.vercel.app/og.jpg">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/marca.svg" type="image/svg+xml">
   <!-- primeira pintura: nunca a página crua. O tema (?tema=) liga aqui, antes de qualquer arquivo; a folha do site
@@ -17,6 +33,8 @@
       var temas = ['tritech', 'obra', 'anil', 'lima', 'carmim'], t = q.get('tema');
       d.dataset.tema = temas.indexOf(t) < 0 ? 'tritech' : t;
       d.classList.add('js');
+      /* abertura com a logo: uma vez por visita */
+      try { if (sessionStorage.getItem('tt-abre')) d.classList.add('sem-abre'); else sessionStorage.setItem('tt-abre', '1'); } catch (e) {}
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido', 'estatica');
       setTimeout(function () { if (!window.__bildaViva) d.classList.remove('js'); }, 4000);
     })();
@@ -26,11 +44,36 @@
     body { margin: 0; }
     /* nada de transição no primeiro quadro: a trava sai depois de dois quadros (main.js) */
     html:not(.assentou) *, html:not(.assentou) *::before, html:not(.assentou) *::after { transition: none !important; }
+    /* abertura: a logo se monta e a página aparece. Só CSS: se o JS não subir, ela some sozinha. */
+    #abre { position: fixed; inset: 0; z-index: 9999; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(60% 55% at 50% 50%, #0b2f8f 0%, #02050d 72%); animation: abre-sai .5s 2.2s cubic-bezier(.65,0,.35,1) forwards; }
+    .sem-abre #abre, .reduzido #abre { display: none; }
+    .abre-l { --s: clamp(56px, 13vw, 112px); display: flex; align-items: center; }
+    .abre-t { width: var(--s); height: var(--s); flex: none; overflow: visible; }
+    .abre-t path { animation: abre-p .65s cubic-bezier(.16,1,.3,1) both; }
+    .abre-t .pb { --x: -1150px; --y: 1003px; animation-delay: .1s; }
+    .abre-t .pa { --x: -1500px; --y: 0px; animation-delay: .28s; }
+    .abre-t .pc { --x: 0px; --y: 1500px; animation-delay: .44s; }
+    .abre-n { width: 0; margin-left: 0; overflow: hidden; animation: abre-n .7s 1s cubic-bezier(.65,0,.35,1) forwards; }
+    .abre-n svg { display: block; width: calc(var(--s) * 2.245); height: calc(var(--s) * .6); fill: #fff; }
+    .abre-n path { opacity: 0; animation: abre-le .4s cubic-bezier(.2,.8,.2,1) forwards; }
+    @keyframes abre-p { from { transform: translate(var(--x), var(--y)); opacity: 0; } 12% { opacity: 1; } to { transform: none; opacity: 1; } }
+    @keyframes abre-n { to { width: calc(var(--s) * 2.245); margin-left: calc(var(--s) * .17); } }
+    @keyframes abre-le { from { opacity: 0; transform: translateX(-140px); } to { opacity: 1; transform: none; } }
+    @keyframes abre-sai { to { opacity: 0; visibility: hidden; } }
   </style>
   <link rel="stylesheet" href="/src/styles/site.css">
   <link rel="preload" as="image" href="/video/montagem.webp" fetchpriority="high">
 </head>
 <body>
+  <div id="abre" aria-hidden="true">
+    <div class="abre-l">
+      <svg class="abre-t" viewBox="167 159 916 916"><defs><linearGradient id="abre-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0055ff"/><stop offset="1" stop-color="#00f0ff"/></linearGradient></defs><path class="pb" fill="url(#abre-g)" d="M807 231h276L968 440H808L432 752V558z"/><path class="pa" fill="#fff" d="M280 231h455L432 497v-57H167z"/><path class="pc" fill="#fff" d="M779 527v318L502 1003V755z"/></svg>
+      <div class="abre-n"><svg viewBox="0 225 2878 770"><path style="animation-delay:1.20s" d="M285 970Q219 970 177 954Q135 938 114 899Q94 861 94 794V568H16V443H94V302H234V443H349V568H234V774Q234 807 246 826Q258 845 300 845H344V970Z"/><path style="animation-delay:1.25s" d="M381 970V443H507L516 506Q536 476 561 461Q586 445 613 440Q640 434 668 434Q681 434 692 434Q703 435 708 435V570H675Q628 570 593 586Q558 602 540 636Q521 670 521 723V970Z"/><path style="animation-delay:1.30s" d="M734 970V443H874V970ZM804 390Q765 390 741 367Q717 343 717 306Q717 267 742 243Q767 219 805 219Q840 219 866 243Q892 266 892 305Q892 343 867 367Q843 390 804 390Z"/><path style="animation-delay:1.35s" d="M1175 970Q1109 970 1067 954Q1025 938 1004 899Q984 861 984 794V568H906V443H984V302H1124V443H1239V568H1124V774Q1124 807 1136 826Q1148 845 1190 845H1234V970Z"/><path style="animation-delay:1.40s" d="M1512 977Q1429 977 1371 944Q1313 911 1282 850Q1251 790 1251 709Q1251 627 1283 566Q1315 504 1373 469Q1432 434 1512 434Q1572 434 1617 454Q1663 474 1694 510Q1726 546 1741 594Q1757 641 1756 696Q1756 710 1755 723Q1754 736 1751 749H1390Q1393 779 1407 804Q1421 829 1446 844Q1472 858 1510 858Q1535 858 1556 853Q1577 847 1592 835Q1607 823 1613 807H1751Q1738 866 1702 904Q1667 942 1617 960Q1567 977 1512 977ZM1622 651Q1621 624 1609 600Q1596 577 1571 563Q1547 548 1509 548Q1471 548 1446 563Q1420 578 1407 602Q1395 625 1393 651Z"/><path style="animation-delay:1.45s" d="M2041 977Q1960 977 1903 944Q1846 911 1816 850Q1786 790 1786 708Q1786 625 1817 564Q1848 502 1906 468Q1965 434 2046 434Q2111 434 2161 457Q2211 480 2242 523Q2273 566 2278 629H2141Q2132 594 2107 578Q2081 561 2046 561Q2001 561 1974 583Q1948 605 1936 639Q1925 673 1925 707Q1925 744 1937 777Q1949 810 1976 830Q2002 851 2045 851Q2081 851 2108 834Q2135 818 2143 783H2283Q2278 848 2244 891Q2210 934 2157 956Q2104 977 2041 977Z"/><path style="animation-delay:1.50s" d="M2328 970V262H2468V504Q2491 477 2519 462Q2548 447 2577 440Q2607 434 2632 434Q2706 434 2748 467Q2790 500 2808 556Q2826 612 2826 679V970H2686V699Q2686 675 2681 651Q2677 627 2666 606Q2655 586 2635 574Q2615 561 2582 561Q2551 561 2529 574Q2507 587 2494 608Q2480 630 2474 656Q2468 682 2468 708V970Z"/></svg></div>
+    </div>
+  </div>
+  <script>(function () { var a = document.getElementById('abre'); if (!a) return; function f() { a.remove(); } a.addEventListener('click', f); a.addEventListener('animationend', function (e) { if (e.animationName === 'abre-sai') f(); }); })();</script>
+
   <a class="pular" href="#prova">Pular para o conteúdo</a>
 
   <!-- @secao barra -->
