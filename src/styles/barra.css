@@ -63,6 +63,8 @@
 .barra__acoes { display: flex; align-items: center; gap: 10px; flex: none; }
 .barra__cta { --btn-fundo: var(--barra-tinta); --btn-tinta: var(--papel); }
 .barra[data-tom='escuro']:not(.is-aberta) .barra__cta { --btn-tinta: var(--tinta); --btn-vira-tinta: var(--acento-tinta); }
+/* cor explícita: no Safari o currentColor guardado em variável não acompanha a troca de tom da barra */
+.barra__entrar { --btn-tinta: var(--barra-tinta); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--barra-tinta) 45%, transparent); }
 .barra[data-tom='escuro']:not(.is-aberta) .barra__entrar { --btn-vira: #fff; --btn-vira-tinta: var(--tinta); }
 .barra__hamb { display: none; }
 
